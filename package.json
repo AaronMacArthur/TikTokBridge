@@ -1,0 +1,46 @@
+{
+  "name": "ttsbridge",
+  "version": "0.1.0",
+  "description": "Standalone TikTok LIVE localhost bridge for TTS Everything.",
+  "private": true,
+  "type": "commonjs",
+  "bin": {
+    "TTSBridge": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "verify": "npm run build && npm test",
+    "test:watch": "vitest",
+    "start": "node dist/cli.js",
+    "dev": "tsx src/cli.ts",
+    "install:browsers": "playwright install chromium",
+    "build:exe": "node scripts/build-exe.cjs"
+  },
+  "dependencies": {
+    "commander": "^14.0.2",
+    "pino": "^10.1.0",
+    "playwright": "^1.57.0",
+    "protobufjs": "^7.5.4",
+    "ws": "^8.18.3",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/ws": "^8.18.1",
+    "@yao-pkg/pkg": "^6.7.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.15"
+  },
+  "pkg": {
+    "scripts": [
+      "dist/**/*.js"
+    ],
+    "assets": [
+      "node_modules/playwright-core/browsers.json",
+      "proto/**/*"
+    ]
+  }
+}

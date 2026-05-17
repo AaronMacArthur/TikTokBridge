@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.DS_Store
+
+# Local TTSBridge runtime data must never be committed.
+/TTSBridge/
+/profiles/
+/logs/
+/diagnostics/
+/raw-frames/
+/settings.json
