@@ -99,7 +99,7 @@ On WebSocket connection, TTSBridge immediately sends:
   "event": "system",
   "type": "connected",
   "source": "ttsbridge",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "timestamp": 1710000000000
 }
 ```

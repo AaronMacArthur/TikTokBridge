@@ -32,4 +32,19 @@ describe("raw frame conversion", () => {
     expect(frame.payloadUtf8Preview).toBeUndefined();
     expect(frame.byteLength).toBe(4);
   });
+
+  it("preserves byte values when binary websocket frames arrive as strings", () => {
+    const binaryString = String.fromCharCode(0x0a, 0x05, 0xe2, 0x80, 0x99);
+    const frame = createRawWebcastFrame({
+      direction: "received",
+      socketId: "socket_1",
+      socketUrlRedacted: "wss://example.test/ws",
+      payload: binaryString,
+      sequence: 3
+    });
+
+    expect(frame.payloadKind).toBe("binary");
+    expect(frame.payloadUtf8Preview).toBeUndefined();
+    expect(Buffer.from(frame.payloadBase64, "base64")).toEqual(Buffer.from([0x0a, 0x05, 0xe2, 0x80, 0x99]));
+  });
 });

@@ -24,10 +24,10 @@ export class BridgeHttpServer {
 
   constructor(private readonly options: BridgeHttpServerOptions) {
     this.diagnostics = options.diagnostics ?? new DiagnosticsStore({
-      version: options.version ?? "0.1.0",
+      version: options.version ?? "0.1.4",
       diagnosticsEnabled: Boolean(options.diagnosticsEnabled)
     });
-    this.broadcaster = new EventBroadcaster(options.version ?? "0.1.0", this.diagnostics);
+    this.broadcaster = new EventBroadcaster(options.version ?? "0.1.4", this.diagnostics);
 
     this.server = http.createServer((request, response) => {
       this.handleRequest(request, response).catch((error) => {

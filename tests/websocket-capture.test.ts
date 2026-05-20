@@ -7,6 +7,7 @@ describe("websocket capture helpers", () => {
     const detector = new WebcastSocketDetector();
     expect(detector.isLikelyWebcastSocket("wss://webcast.tiktok.com/webcast/im/ws?token=secret")).toBe(true);
     expect(detector.isTikTokSocket("wss://mcs-va.tiktokv.com/socket.io/?token=secret")).toBe(true);
+    expect(detector.isLikelyWebcastSocket("wss://im-ws.tiktok.com/ws/v2?token=secret")).toBe(true);
     expect(detector.isLikelyWebcastSocket("wss://mcs-va.tiktokv.com/socket.io/?token=secret")).toBe(false);
     expect(detector.isLikelyWebcastSocket("wss://example.com/socket")).toBe(false);
   });

@@ -24,10 +24,11 @@ export type RawFrameInput = {
 };
 
 export function createRawWebcastFrame(input: RawFrameInput): TikTokRawWebcastFrame {
-  const isText = typeof input.payload === "string";
+  const stringPayloadIsBinary = typeof input.payload === "string" && looksLikeBinaryString(input.payload);
+  const isText = typeof input.payload === "string" && !stringPayloadIsBinary;
   const buffer = Buffer.isBuffer(input.payload)
     ? input.payload
-    : Buffer.from(input.payload, "utf8");
+    : Buffer.from(input.payload, stringPayloadIsBinary ? "latin1" : "utf8");
   const sha256 = createHash("sha256").update(buffer).digest("hex");
   const preview = isText ? buffer.toString("utf8", 0, Math.min(buffer.length, 160)) : undefined;
 
@@ -44,4 +45,17 @@ export function createRawWebcastFrame(input: RawFrameInput): TikTokRawWebcastFra
     sha256,
     sequence: input.sequence
   };
+}
+
+function looksLikeBinaryString(payload: string): boolean {
+  if (payload.length === 0) return false;
+  let controlCount = 0;
+  for (let index = 0; index < Math.min(payload.length, 256); index += 1) {
+    const code = payload.charCodeAt(index);
+    const allowedWhitespace = code === 0x09 || code === 0x0a || code === 0x0d;
+    if ((code < 0x20 && !allowedWhitespace) || code === 0x7f) {
+      controlCount += 1;
+    }
+  }
+  return controlCount > 0;
 }

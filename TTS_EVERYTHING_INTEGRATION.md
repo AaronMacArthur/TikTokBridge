@@ -248,7 +248,7 @@ Expected:
 {
   "ok": true,
   "source": "ttsbridge",
-  "version": "0.1.0"
+  "version": "0.1.4"
 }
 ```
 
@@ -545,7 +545,7 @@ First event after WebSocket connect:
   "event": "system",
   "type": "connected",
   "source": "ttsbridge",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "timestamp": 1710000000000
 }
 ```

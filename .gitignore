@@ -12,3 +12,6 @@ coverage/
 /diagnostics/
 /raw-frames/
 /settings.json
+
+# Local ad-hoc integration probes.
+/tts-*.mjs

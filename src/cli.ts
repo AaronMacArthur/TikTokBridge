@@ -9,7 +9,7 @@ import { inspectRawFrameFile } from "./diagnostics/RawFrameInspector";
 import { createLogger } from "./utils/logger";
 import { redactSensitiveFields, sanitizeError } from "./utils/redact";
 
-const VERSION = "0.1.0";
+const VERSION = "0.1.4";
 const logger = createLogger();
 
 const program = new Command();

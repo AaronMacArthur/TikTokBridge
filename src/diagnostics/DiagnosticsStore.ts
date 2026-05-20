@@ -2,7 +2,7 @@ import type { BridgeStatusSnapshot, TTSBridgeStatus } from "../types/Status";
 
 export class DiagnosticsStore {
   private snapshot: BridgeStatusSnapshot = {
-    version: "0.1.0",
+    version: "0.1.4",
     status: "disabled",
     diagnosticsEnabled: false,
     sessionPresent: false,

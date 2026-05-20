@@ -14,6 +14,8 @@ export class WebcastSocketDetector {
     const lowered = url.toLowerCase();
     const pathLooksLive = lowered.includes("webcast")
       || lowered.includes("/im/")
+      || lowered.includes("im-ws.tiktok")
+      || lowered.includes("/ws/v2")
       || lowered.includes("live")
       || lowered.includes("push");
     return this.isTikTokSocket(url) && pathLooksLive;

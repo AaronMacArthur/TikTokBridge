@@ -57,7 +57,7 @@ export class HiddenTikTokCaptureBrowser {
         broadcaster: this.server.broadcaster,
         diagnostics: this.server.diagnostics,
         rawFrameLogger: this.rawFrameLogger,
-        captureAllTikTokSockets: Boolean(options.diagnosticsEnabled || options.saveRaw)
+        captureAllTikTokSockets: true
       });
       await capture.initialize();
       capture.attachToPage(page);
@@ -66,9 +66,11 @@ export class HiddenTikTokCaptureBrowser {
       this.server.diagnostics.updateStatus("waiting_for_live_page", { handle });
       this.emitStatus("waiting_for_live_page", handle);
       await page.goto(`https://www.tiktok.com/@${handle}/live`, {
-        waitUntil: "domcontentloaded",
-        timeout: 60000
+        waitUntil: "commit",
+        timeout: 45000
       });
+      await page.waitForLoadState("domcontentloaded", { timeout: 15000 }).catch(() => undefined);
+      await page.waitForTimeout(2000);
 
       const loginState = await detectPageLoginState(page).catch(() => "unknown" as const);
       if (loginState === "login_required") {
@@ -88,8 +90,11 @@ export class HiddenTikTokCaptureBrowser {
         return;
       }
 
-      this.server.diagnostics.updateStatus("waiting_for_webcast_socket", { handle });
-      this.emitStatus("waiting_for_webcast_socket", handle);
+      const snapshot = this.server.diagnostics.get();
+      if (!snapshot.webcastSocketDetected && snapshot.framesReceived === 0) {
+        this.server.diagnostics.updateStatus("waiting_for_webcast_socket", { handle });
+        this.emitStatus("waiting_for_webcast_socket", handle);
+      }
     } catch (error) {
       const message = sanitizeError(error);
       this.server.diagnostics.recordError(message);
@@ -120,7 +125,7 @@ export class HiddenTikTokCaptureBrowser {
     if (!page) return "ok";
     const body = await page.locator("body").innerText({ timeout: 5000 }).catch(() => "");
     const lowered = body.toLowerCase();
-    if (lowered.includes("couldn't find this account") || lowered.includes("isn't live") || lowered.includes("live has ended")) {
+    if (lowered.includes("couldn't find this account") || lowered.includes("account doesn't exist")) {
       return "live_not_found";
     }
     return "ok";
